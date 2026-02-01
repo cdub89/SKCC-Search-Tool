@@ -11,7 +11,7 @@ public partial class AboutViewModel : ViewModelBase
     private string _version = "1.0.0";
 
     [ObservableProperty]
-    private string _copyright = "Copyright © 2024-2026 Chris L. White, WX7V";
+    private string _copyright = "Copyright © 2026 Chris L. White, WX7V";
 
     [ObservableProperty]
     private string _license = "MIT License";
