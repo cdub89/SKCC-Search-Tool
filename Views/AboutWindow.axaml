@@ -9,7 +9,8 @@
         Width="600" Height="550"
         MinWidth="500" MinHeight="450"
         WindowStartupLocation="CenterOwner"
-        CanResize="True">
+        CanResize="True"
+        Icon="/Assets/app-icon-256.png">
 
     <Design.DataContext>
         <vm:AboutViewModel/>

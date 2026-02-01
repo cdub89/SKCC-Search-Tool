@@ -94,6 +94,24 @@ public class Member
     }
 
     /// <summary>
+    /// QRZ.com URL for this member's call sign
+    /// Format: https://www.qrz.com/db/CALLSIGN
+    /// </summary>
+    public string QrzUrl
+    {
+        get
+        {
+            // Extract base call sign without /SK or /EX suffixes
+            var baseCallSign = CallSign
+                .Replace("/SK", "", StringComparison.OrdinalIgnoreCase)
+                .Replace("/EX", "", StringComparison.OrdinalIgnoreCase)
+                .Trim();
+            
+            return $"https://www.qrz.com/db/{baseCallSign}";
+        }
+    }
+
+    /// <summary>
     /// Parse a member record from a pipe-delimited string
     /// Format: skccnr|call|name|city|state|ccnr|mbrdate
     /// </summary>

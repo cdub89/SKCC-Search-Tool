@@ -7,7 +7,8 @@
         x:Class="SKCC_LookUp_Tool.Views.MainWindow"
         Title="SKCC Look-Up Tool"
         Width="550" Height="400"
-        MinWidth="530" MinHeight="350">
+        MinWidth="530" MinHeight="350"
+        Icon="/Assets/app-icon-256.png">
 
     <Design.DataContext>
         <vm:MainWindowViewModel/>
@@ -146,7 +147,7 @@
                                FontWeight="Bold" 
                                FontSize="10"/>
                     <Separator/>
-                    <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                    <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="SKCC Number:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
                         <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedMember.SkccNumber}" FontSize="10" Margin="0,0,0,3"/>
                         
@@ -162,8 +163,23 @@
                         <TextBlock Grid.Row="4" Grid.Column="0" Text="Previous Calls:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
                         <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedMember.PreviousCallSigns}" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,3"/>
                         
-                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Member Since:" FontWeight="SemiBold" FontSize="10"/>
-                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedMember.MembershipDate}" FontSize="10"/>
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Member Since:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedMember.MembershipDate}" FontSize="10" Margin="0,0,0,3"/>
+                        
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="QRZ.com:" FontWeight="SemiBold" FontSize="10"/>
+                        <Button Grid.Row="6" Grid.Column="1" 
+                                Command="{Binding OpenQrzPageCommand}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="0"
+                                Cursor="Hand"
+                                HorizontalAlignment="Left"
+                                VerticalContentAlignment="Center">
+                            <TextBlock Text="View on QRZ.com" 
+                                       FontSize="10" 
+                                       Foreground="{DynamicResource SystemAccentColor}"
+                                       TextDecorations="Underline"/>
+                        </Button>
                     </Grid>
                 </StackPanel>
             </Border>

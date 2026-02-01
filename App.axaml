@@ -8,4 +8,22 @@
         <FluentTheme />
         <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
     </Application.Styles>
+    
+    <TrayIcon.Icons>
+        <TrayIcons>
+            <TrayIcon Icon="/Assets/app-icon-256.png" 
+                      ToolTipText="SKCC Look-Up Tool">
+                <TrayIcon.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Show Window" Click="TrayIcon_ShowWindow"/>
+                        <NativeMenuItemSeparator/>
+                        <NativeMenuItem Header="Refresh Data" Click="TrayIcon_RefreshData"/>
+                        <NativeMenuItemSeparator/>
+                        <NativeMenuItem Header="About" Click="TrayIcon_About"/>
+                        <NativeMenuItem Header="Exit" Click="TrayIcon_Exit"/>
+                    </NativeMenu>
+                </TrayIcon.Menu>
+            </TrayIcon>
+        </TrayIcons>
+    </TrayIcon.Icons>
 </Application>

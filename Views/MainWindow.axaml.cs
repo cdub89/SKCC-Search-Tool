@@ -1,5 +1,7 @@
+using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using SKCC_LookUp_Tool.ViewModels;
 
 namespace SKCC_LookUp_Tool.Views;
 

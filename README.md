@@ -95,10 +95,19 @@ skccnr|call|name|city|state|ccnr|mbrdate
 
 ## Data Source
 
+**IMPORTANT**: The SKCC member data used by this application is wholly owned and 
+maintained by the Straight Key Century Club (SKCC). This application merely 
+provides a convenient interface to search the publicly available member list.
+
 Member data is sourced from the official SKCC database:
 - URL: https://skccgroup.com/search/skcclist.txt
 - Updates: Daily
 - Total Members: 30,000+ active and silent key members
+- Owner: Straight Key Century Club (SKCC)
+
+The member data is NOT included in this software distribution and remains the 
+exclusive property of SKCC. Users of this application agree to respect SKCC's 
+ownership of the member data.
 
 ## Technologies Used
 
@@ -124,9 +133,12 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 Copyright (c) 2026 Chris L. White, WX7V
 
+Code written by Claude (Sonnet 4.5) AI assistant.
+
 ## Acknowledgments
 
-- The Straight Key Century Club (SKCC) for maintaining the member database
+- The Straight Key Century Club (SKCC) for maintaining the member database and 
+  making it publicly available. All member data is owned and maintained by SKCC.
 - The Avalonia UI team for the excellent cross-platform framework
 - All SKCC members who keep the art of hand-sent morse code alive
 

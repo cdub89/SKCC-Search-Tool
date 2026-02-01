@@ -261,6 +261,33 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     /// <summary>
+    /// Open QRZ.com page for the selected member
+    /// </summary>
+    [RelayCommand]
+    private void OpenQrzPage()
+    {
+        if (SelectedMember == null)
+            return;
+
+        try
+        {
+            var url = SelectedMember.QrzUrl;
+            
+            // Use platform-specific command to open URL in default browser
+            var psi = new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = url,
+                UseShellExecute = true
+            };
+            System.Diagnostics.Process.Start(psi);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[ERROR] Failed to open QRZ URL: {ex.Message}");
+        }
+    }
+
+    /// <summary>
     /// Show About/Privacy dialog
     /// </summary>
     [RelayCommand]
