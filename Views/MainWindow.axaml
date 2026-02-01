@@ -1,0 +1,214 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SKCC_LookUp_Tool.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="400"
+        x:Class="SKCC_LookUp_Tool.Views.MainWindow"
+        Title="SKCC Look-Up Tool"
+        Width="550" Height="400"
+        MinWidth="530" MinHeight="350">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Escape" Command="{Binding ClearSelectionCommand}"/>
+    </Window.KeyBindings>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header Section -->
+        <Border Grid.Row="0" Background="{DynamicResource SystemAccentColor}" Padding="10,8">
+            <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="SKCC Look-Up Tool" 
+                               FontSize="10" 
+                               FontWeight="Bold" 
+                               Foreground="White"/>
+                    <TextBlock Text="Straight Key Century Club Member Directory" 
+                               FontSize="10" 
+                               Foreground="White" 
+                               Opacity="0.9"/>
+                </StackPanel>
+                
+                <Button Grid.Column="1" 
+                        Click="AboutButton_Click"
+                        VerticalAlignment="Center"
+                        Padding="8,4"
+                        Margin="0,0,5,0">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="ℹ️" FontSize="10"/>
+                        <TextBlock Text="About" FontSize="10"/>
+                    </StackPanel>
+                </Button>
+                
+                <Button Grid.Column="2" 
+                        Command="{Binding RefreshDataCommand}"
+                        IsEnabled="{Binding !IsLoading}"
+                        VerticalAlignment="Center"
+                        Padding="8,4">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="🔄" FontSize="10"/>
+                        <TextBlock Text="Refresh Data" FontSize="10"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="10" RowDefinitions="Auto,5,Auto,5,Auto,5,*,5,Auto">
+            
+            <!-- Data Age Warning -->
+            <Border Grid.Row="0" 
+                    Background="Orange" 
+                    Padding="5" 
+                    CornerRadius="3"
+                    IsVisible="{Binding ShowDataAgeWarning}">
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                    <TextBlock Text="⚠️" FontSize="10" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding DataAgeMessage}" 
+                               FontSize="10"
+                               Foreground="White" 
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Search Box -->
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                <TextBox Grid.Column="0" 
+                         Text="{Binding SearchText}"
+                         Watermark="Search: type words separated by spaces to narrow results (e.g., 'FG NH')"
+                         FontSize="10"
+                         Padding="5"
+                         IsEnabled="{Binding !IsLoading}"/>
+                
+                <Button Grid.Column="1" 
+                        Command="{Binding ClearSearchCommand}"
+                        Margin="5,0,0,0"
+                        Padding="8,4"
+                        FontSize="10"
+                        IsEnabled="{Binding !IsLoading}">
+                    <TextBlock Text="Clear"/>
+                </Button>
+            </Grid>
+
+            <!-- Results Count -->
+            <TextBlock Grid.Row="4" 
+                       Text="{Binding StatusMessage}" 
+                       FontSize="10" 
+                       Foreground="Gray"
+                       FontWeight="SemiBold"/>
+
+            <!-- Results DataGrid -->
+            <DataGrid Grid.Row="6"
+                      ItemsSource="{Binding FilteredMembers}"
+                      SelectedItem="{Binding SelectedMember}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      GridLinesVisibility="Horizontal"
+                      BorderBrush="Gray"
+                      BorderThickness="1"
+                      CanUserReorderColumns="True"
+                      CanUserResizeColumns="True"
+                      CanUserSortColumns="True"
+                      RowHeight="22"
+                      ColumnHeaderHeight="25">
+                <DataGrid.Styles>
+                    <Style Selector="DataGridCell">
+                        <Setter Property="FontSize" Value="10"/>
+                    </Style>
+                    <Style Selector="DataGridColumnHeader">
+                        <Setter Property="FontSize" Value="10"/>
+                    </Style>
+                </DataGrid.Styles>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="SKCC #" Binding="{Binding SkccNumber}" Width="60"/>
+                    <DataGridTextColumn Header="Call" Binding="{Binding CallSign}" Width="70"/>
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="80"/>
+                    <DataGridTextColumn Header="City" Binding="{Binding City}" Width="*" MinWidth="80"/>
+                    <DataGridTextColumn Header="State" Binding="{Binding State}" Width="45"/>
+                    <DataGridTextColumn Header="Previous" Binding="{Binding PreviousCallSigns}" Width="80"/>
+                    <DataGridTextColumn Header="Since" Binding="{Binding MembershipDate}" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Member Details Panel -->
+            <Border Grid.Row="8" 
+                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                    Padding="8" 
+                    CornerRadius="3"
+                    IsVisible="{Binding SelectedMember, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Selected Member Details" 
+                               FontWeight="Bold" 
+                               FontSize="10"/>
+                    <Separator/>
+                    <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="SKCC Number:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedMember.SkccNumber}" FontSize="10" Margin="0,0,0,3"/>
+                        
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Call Sign:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedMember.CallSign}" FontSize="10" Margin="0,0,0,3"/>
+                        
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Name:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedMember.Name}" FontSize="10" Margin="0,0,0,3"/>
+                        
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="QTH:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedMember.FullLocation}" FontSize="10" Margin="0,0,0,3"/>
+                        
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Previous Calls:" FontWeight="SemiBold" FontSize="10" Margin="0,0,0,3"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedMember.PreviousCallSigns}" FontSize="10" TextWrapping="Wrap" Margin="0,0,0,3"/>
+                        
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Member Since:" FontWeight="SemiBold" FontSize="10"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedMember.MembershipDate}" FontSize="10"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" 
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                Padding="8,4">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0" 
+                           Text="{Binding StatusMessage}"
+                           FontSize="10"
+                           VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            Spacing="10">
+                    <TextBlock VerticalAlignment="Center" FontSize="10">
+                        <Run Text="Total Members: "/>
+                        <Run Text="{Binding TotalMemberCount}" FontWeight="Bold"/>
+                    </TextBlock>
+                    <TextBlock VerticalAlignment="Center" FontSize="10" IsVisible="{Binding LastUpdateDate, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <Run Text="Last Update: "/>
+                        <Run Text="{Binding LastUpdateDate, StringFormat='{}{0:d}'}" FontWeight="Bold"/>
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Loading Overlay -->
+        <Border Grid.Row="0" Grid.RowSpan="3" 
+                Background="#CC000000" 
+                IsVisible="{Binding IsLoading}">
+            <StackPanel VerticalAlignment="Center" 
+                        HorizontalAlignment="Center" 
+                        Spacing="8">
+                <TextBlock Text="⌛" 
+                           FontSize="24" 
+                           HorizontalAlignment="Center" 
+                           Foreground="White"/>
+                <TextBlock Text="{Binding StatusMessage}" 
+                           FontSize="10" 
+                           Foreground="White" 
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

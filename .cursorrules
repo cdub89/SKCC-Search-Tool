@@ -1,0 +1,104 @@
+# SKCC Look-Up Tool - Cursor Rules
+
+## Project Overview
+This is a cross-platform desktop application built with Avalonia UI for the Straight Key Century Club (SKCC) Ham Radio community. The application helps members look up fellow operators' information from a local member database.
+
+## Technology Stack
+- **Framework**: Avalonia UI (cross-platform: Windows, macOS, Linux)
+- **Language**: C# (.NET 8.0 or later)
+- **Architecture**: MVVM (Model-View-ViewModel)
+- **Data Format**: Pipe-delimited text file (skccnr|call|name|city|state|ccnr|mbrdate)
+
+## Code Style Guidelines
+- Use modern C# features and patterns
+- Follow MVVM architecture strictly
+- Use async/await for I/O operations
+- Implement INotifyPropertyChanged for data binding
+- Use ReactiveUI or CommunityToolkit.Mvvm for MVVM support
+- Keep ViewModels testable and UI-independent
+
+## Project Structure
+```
+SKCC-LookUp-Tool/
+├── Models/          # Data models (Member, SearchResult)
+├── ViewModels/      # MVVM ViewModels
+├── Views/           # Avalonia XAML views
+├── Services/        # Business logic (FileService, SearchService, UpdateService)
+├── Assets/          # Images, fonts, resources
+├── Data/            # Local data directory (skcclist.txt)
+└── App.axaml        # Application entry point
+```
+
+## Key Requirements
+1. **Search Functionality**: Support partial matching on call sign, name, SKCC number, city, and state
+2. **Data Freshness**: Alert users when skcclist.txt is older than 2 days
+3. **Auto-Update**: Provide option to download latest member data from https://skccgroup.com/search/skcclist.txt
+4. **Performance**: Handle 30,000+ member records efficiently
+5. **UI/UX**: Clean, intuitive interface suitable for Ham Radio operators
+
+## Data Model
+Member record format (pipe-delimited):
+- skccnr: SKCC member number (e.g., "30759", "30759C", "30759T", "30759S")
+- call: Current call sign (may include /SK for Silent Key, /EX for expired)
+- name: Member's first name
+- city: QTH city
+- state: State/province/country abbreviation
+- ccnr: Previous call signs (comma-separated, may be empty)
+- mbrdate: Membership date (format: "DD MMM YYYY")
+
+## Best Practices
+- Handle file I/O errors gracefully
+- Implement cancellation tokens for long-running operations
+- Use dependency injection for services
+- Add logging for debugging
+- Validate data before parsing
+- Cache search results when appropriate
+- Test on all target platforms (Windows, macOS, Linux)
+
+## Ham Radio Terminology
+- **QTH**: Location (city, state)
+- **SK**: Silent Key (deceased operator)
+- **EX**: Expired/former call sign
+- **C/T/S suffix**: Centurion/Tribune/Senator award levels
+- **SKCC**: Straight Key Century Club
+- **Bug**: Semi-automatic morse code key
+- **Sideswiper**: Dual-lever morse code key
+
+## UI Components Needed
+- Search text box with real-time filtering
+- Results grid/list displaying: SKCC#, Call, Name, City, State, Previous Calls
+- Status bar showing: record count, last update date, data age warning
+- Menu/button for manual refresh
+- Settings for auto-update preferences
+- About dialog with license info
+
+## Performance Considerations
+- Load member data asynchronously on startup
+- Use efficient search algorithms (consider indexing for large datasets)
+- Implement virtualization for large result sets
+- Debounce search input to avoid excessive filtering
+
+## Documentation Policy
+**IMPORTANT**: Minimize creation of markdown documentation files.
+
+### Essential Files Only
+- **README.md**: Only update if explicitly requested or if major project changes require it
+- **DO NOT CREATE** unless explicitly asked:
+  - CONTRIBUTING.md
+  - ARCHITECTURE.md
+  - CHANGELOG.md
+  - DESIGN.md
+  - API.md
+  - DEVELOPMENT.md
+  - DEPLOYMENT.md
+  - Any other .md files
+
+### Guidelines
+- Code should be self-documenting with clear naming and inline comments
+- Use XML documentation comments for public APIs
+- Keep documentation in code, not separate files
+- Only create markdown files when the user specifically requests them
+- If documentation is needed, prefer updating existing files over creating new ones
+
+## Copyright & License
+MIT License - Copyright (c) Chris L. White, WX7V

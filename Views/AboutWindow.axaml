@@ -1,0 +1,106 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SKCC_LookUp_Tool.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="550"
+        x:Class="SKCC_LookUp_Tool.Views.AboutWindow"
+        Title="About SKCC Look-Up Tool"
+        Width="600" Height="550"
+        MinWidth="500" MinHeight="450"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True">
+
+    <Design.DataContext>
+        <vm:AboutViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="0">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{DynamicResource SystemAccentColor}" Padding="15,12">
+            <StackPanel>
+                <TextBlock Text="SKCC Look-Up Tool" 
+                           FontSize="16" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+                <TextBlock Text="Straight Key Century Club Member Directory" 
+                           FontSize="11" 
+                           Foreground="White" 
+                           Opacity="0.9"
+                           Margin="0,3,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" Padding="20,15">
+            <StackPanel Spacing="15">
+                <!-- Version Info -->
+                <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                        Padding="12" 
+                        CornerRadius="4">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Version Information" 
+                                   FontWeight="Bold" 
+                                   FontSize="12"/>
+                        <TextBlock Text="{Binding Version}" 
+                                   FontSize="11" 
+                                   Foreground="Gray"/>
+                        <TextBlock Text="{Binding Copyright}" 
+                                   FontSize="11" 
+                                   Foreground="Gray"/>
+                        <TextBlock Text="{Binding License}" 
+                                   FontSize="11" 
+                                   Foreground="Gray"/>
+                    </StackPanel>
+                </Border>
+                <!-- Third Party -->
+                <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                        Padding="12" 
+                        CornerRadius="4">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Third-Party Data" 
+                                   FontWeight="Bold" 
+                                   FontSize="12"/>
+                        <TextBlock Text="{Binding ThirdPartyData}" 
+                                   FontSize="11" 
+                                   TextWrapping="Wrap"
+                                   LineHeight="18"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Contact -->
+                <Border Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                        Padding="12" 
+                        CornerRadius="4"
+                        Margin="0,5,0,0">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="About SKCC" 
+                                   FontWeight="Bold" 
+                                   FontSize="12"/>
+                        <TextBlock FontSize="11" 
+                                   TextWrapping="Wrap"
+                                   LineHeight="18">
+                            <Run Text="The Straight Key Century Club (SKCC) is an organization dedicated to promoting the use of straight keys, bugs, and side-swipers for CW (Morse Code) communication in amateur radio."/>
+                        </TextBlock>
+                        <TextBlock Text="Visit: https://skccgroup.com" 
+                                   FontSize="11" 
+                                   Foreground="{DynamicResource SystemAccentColor}"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer with Close Button -->
+        <Border Grid.Row="2" 
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                Padding="15,10"
+                BorderBrush="Gray"
+                BorderThickness="0,1,0,0">
+            <Button Content="Close" 
+                    HorizontalAlignment="Right"
+                    Padding="20,6"
+                    Click="CloseButton_Click"/>
+        </Border>
+    </Grid>
+</Window>
