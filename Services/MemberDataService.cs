@@ -4,9 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
-using SKCC_LookUp_Tool.Models;
+using SKCC_Search_Tool.Models;
 
-namespace SKCC_LookUp_Tool.Services;
+namespace SKCC_Search_Tool.Services;
 
 /// <summary>
 /// Service for loading and updating SKCC member data
@@ -28,7 +28,7 @@ public class MemberDataService : IMemberDataService
     {
         // Determine data directory path
         var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        _dataDirectory = Path.Combine(appDataPath, "SKCC-LookUp-Tool", "Data");
+        _dataDirectory = Path.Combine(appDataPath, "SKCC-Search-Tool", "Data");
         _dataFilePath = Path.Combine(_dataDirectory, DataFileName);
 
         // Ensure directory exists
@@ -117,7 +117,7 @@ public class MemberDataService : IMemberDataService
         {
             // Add request headers for security and identification
             var request = new HttpRequestMessage(HttpMethod.Get, DataUrl);
-            request.Headers.Add("User-Agent", "SKCC-LookUp-Tool/1.0");
+            request.Headers.Add("User-Agent", "SKCC-Search-Tool/1.0");
             
             var response = await _httpClient.SendAsync(request);
             response.EnsureSuccessStatusCode();

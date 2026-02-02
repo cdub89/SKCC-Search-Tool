@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace SKCC_LookUp_Tool.ViewModels;
+namespace SKCC_Search_Tool.ViewModels;
 
 /// <summary>
 /// ViewModel for About/Privacy dialog

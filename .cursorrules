@@ -81,24 +81,67 @@ Member record format (pipe-delimited):
 ## Documentation Policy
 **IMPORTANT**: Minimize creation of markdown documentation files.
 
-### Essential Files Only
-- **README.md**: Only update if explicitly requested or if major project changes require it
-- **DO NOT CREATE** unless explicitly asked:
-  - CONTRIBUTING.md
-  - ARCHITECTURE.md
-  - CHANGELOG.md
-  - DESIGN.md
-  - API.md
-  - DEVELOPMENT.md
-  - DEPLOYMENT.md
-  - Any other .md files
+### Allowed Files Only
+- **README.md**: Project overview and installation instructions (keep concise)
+- **LICENSE**: MIT license file (already exists)
+- **USER-GUIDE.txt**: Plain text user help (included in releases)
+- **QUICK-REF.txt**: One-page reference for maintainer
+
+### NEVER CREATE
+Do not create these files unless explicitly requested by the user:
+- CONTRIBUTING.md
+- ARCHITECTURE.md
+- CHANGELOG.md
+- DESIGN.md
+- API.md
+- DEVELOPMENT.md
+- DEPLOYMENT.md
+- RELEASE-NOTES-*.md (use GitHub release notes instead)
+- QUICK-START.md
+- Any GUIDE.md files
+- Any CHECKLIST.md files
+- Any process or workflow documentation
 
 ### Guidelines
 - Code should be self-documenting with clear naming and inline comments
 - Use XML documentation comments for public APIs
 - Keep documentation in code, not separate files
-- Only create markdown files when the user specifically requests them
-- If documentation is needed, prefer updating existing files over creating new ones
+- Documentation in build scripts (PowerShell/Bash) is sufficient
+- GitHub release notes are written directly in GitHub UI, not as markdown files
+- If a user asks for "release setup", provide scripts and inline comments only
+
+## Release Build System
+Project is configured for standalone executable distribution (v1.1+):
+
+### Build Scripts
+- `build-release.ps1` - PowerShell script for building releases (all platforms)
+- `build-release.sh` - Bash script for Linux/macOS building
+- `test-release.ps1` - Verify builds completed successfully
+- Scripts are self-documenting with inline comments
+
+### Publishing Configuration
+`.csproj` configured for single-file, self-contained deployment:
+- PublishSingleFile=true
+- SelfContained=true
+- IncludeNativeLibrariesForSelfExtract=true
+- EnableCompressionInSingleFile=true
+- PublishReadyToRun=true
+- PublishTrimmed=false (required for Avalonia)
+
+### Release Process
+1. Run `.\build-release.ps1` (or `./build-release.sh`)
+2. Run `.\test-release.ps1` to verify
+3. Test extracted executable manually
+4. Create GitHub release with tag (e.g., v1.1.0)
+5. Upload ZIP files from `.\releases\v{version}\`
+6. Write release notes directly in GitHub
+
+### Distribution
+- Windows: Single .exe file (~85 MB)
+- macOS: Single executable for x64 and ARM64 (~80 MB each)
+- Linux: Single executable (~80 MB)
+- No .NET runtime required by end users
+- ZIP files contain executable, Data folder, and USER-GUIDE.txt
 
 ## Copyright & License
 MIT License - Copyright (c) Chris L. White, WX7V

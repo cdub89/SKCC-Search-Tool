@@ -1,0 +1,183 @@
+===============================================
+SKCC SEARCH TOOL v1.1.0
+Straight Key Century Club Member Directory
+===============================================
+
+Thank you for downloading the SKCC Search Tool!
+
+WHAT IS THIS?
+-------------
+A simple desktop application to search the SKCC member
+database. Find members by call sign, name, location, or
+SKCC number.
+
+NO INSTALLATION REQUIRED!
+-------------------------
+This is a standalone executable - just run it and go.
+No .NET runtime or other software needed.
+
+FIRST RUN
+---------
+1. Run the executable (double-click on Windows)
+2. The app will download the latest SKCC member list
+   (takes about 30 seconds)
+3. Start searching!
+
+HOW TO SEARCH
+-------------
+Just type in the search box! You can search by:
+
+* Call Sign    - WX7V, K1, W7, etc.
+* Name         - Chris, Tom, Bob, etc.
+* SKCC Number  - 12345, 30759C, etc.
+* City         - Seattle, Portland, etc.
+* State        - WA, OR, CA, etc.
+
+Results appear as you type - no need to press Enter!
+
+UNDERSTANDING RESULTS
+---------------------
+SKCC#    - Member number
+           C = Centurion (100+ contacts)
+           T = Tribune (500+ contacts)
+           S = Senator (1000+ contacts)
+
+Call     - Current call sign
+           /SK = Silent Key (deceased)
+           /EX = Expired license
+
+Previous - Former call signs (if any)
+
+REFRESHING DATA
+---------------
+Click "Refresh Data" to download the latest member list
+from SKCC servers. The status bar shows when data was
+last updated.
+
+The app will warn you if your data is more than 2 days
+old.
+
+SYSTEM REQUIREMENTS
+-------------------
+Windows : Windows 10 or later (64-bit)
+macOS   : macOS 10.15 or later
+Linux   : Most modern 64-bit distributions
+Disk    : ~100 MB
+Internet: Required for initial download and updates
+
+TROUBLESHOOTING
+---------------
+Problem: Windows security warning
+Fix: Click "More info" → "Run anyway"
+     (App is safe, just not digitally signed)
+
+Problem: macOS can't open app
+Fix: Right-click app → Open (not double-click)
+     Click "Open" in security dialog
+     (Only needed first time)
+
+Problem: Linux "Permission denied"
+Fix: chmod +x SKCC-Search-Tool
+
+Problem: Can't download member list
+Fix: Check internet connection
+     Try Refresh Data button again
+     Make sure you can access skccgroup.com
+
+OFFLINE USE
+-----------
+Yes! After the first download, you can search offline.
+You just won't get updates until you're online again.
+
+DATA STORAGE
+------------
+Member data is stored in the "Data" folder next to the
+executable. You can safely delete and re-download it
+anytime.
+
+FILE LOCATIONS
+--------------
+Windows: Same folder as the .exe file
+macOS  : Same folder as the app
+Linux  : Same folder as the executable
+
+DATA SOURCE
+-----------
+IMPORTANT: The member data is owned and maintained by
+the Straight Key Century Club (SKCC). This app provides
+a convenient interface to the publicly available member
+list. All member data remains the property of SKCC.
+
+Source: https://skccgroup.com/search/skcclist.txt
+Updates: Daily on SKCC servers
+Members: 30,000+ active and silent key operators
+
+PRIVACY
+-------
+This application:
+* Does NOT collect any user information
+* Does NOT send any data to any servers (except SKCC)
+* Does NOT track your usage
+* Does NOT require registration or login
+
+It simply downloads the public SKCC member list and
+helps you search it locally on your computer.
+
+UNINSTALLING
+------------
+Just delete the folder - there's no installer, so no
+uninstaller needed!
+
+SUPPORT
+-------
+Need help?
+* Check QUICK-START.md (detailed instructions)
+* Visit GitHub repository for issues/questions
+* Email: Chris L. White, WX7V
+
+Found a bug? Please report it on GitHub!
+
+ABOUT THE PROJECT
+-----------------
+This is a community tool built to help SKCC members
+find each other. It's not officially endorsed by SKCC,
+but it respects SKCC's data ownership.
+
+Built with:
+* Avalonia UI (cross-platform framework)
+* .NET 8.0
+* Love for CW and straight keys!
+
+LICENSE
+-------
+MIT License
+Copyright (c) 2026 Chris L. White, WX7V
+
+Free and open source!
+Source code available on GitHub.
+
+ACKNOWLEDGMENTS
+---------------
+* SKCC for maintaining the member database
+* All SKCC members keeping CW alive
+* Avalonia UI team for the great framework
+
+VERSIONS
+--------
+v1.1.0 - Standalone executables, no installation needed
+v1.0.0 - Initial release
+
+===============================================
+
+73 de WX7V
+Keep those straight keys clickin'!
+
+📡🔑
+
+===============================================
+
+For more information:
+https://github.com/yourusername/SKCC-Search-Tool
+https://www.skccgroup.com/
+
+Happy hunting!

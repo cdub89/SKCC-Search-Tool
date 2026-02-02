@@ -1,7 +1,7 @@
 using Avalonia;
 using System;
 
-namespace SKCC_LookUp_Tool;
+namespace SKCC_Search_Tool;
 
 class Program
 {

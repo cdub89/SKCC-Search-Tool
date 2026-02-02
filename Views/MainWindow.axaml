@@ -1,11 +1,11 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:SKCC_LookUp_Tool.ViewModels"
+        xmlns:vm="using:SKCC_Search_Tool.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="400"
-        x:Class="SKCC_LookUp_Tool.Views.MainWindow"
-        Title="SKCC Look-Up Tool"
+        x:Class="SKCC_Search_Tool.Views.MainWindow"
+        Title="SKCC Search Tool"
         Width="550" Height="400"
         MinWidth="530" MinHeight="350"
         Icon="/Assets/app-icon-256.png">
@@ -23,7 +23,7 @@
         <Border Grid.Row="0" Background="{DynamicResource SystemAccentColor}" Padding="10,8">
             <Grid ColumnDefinitions="*,Auto,Auto">
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="SKCC Look-Up Tool" 
+                    <TextBlock Text="SKCC Search Tool" 
                                FontSize="10" 
                                FontWeight="Bold" 
                                Foreground="White"/>

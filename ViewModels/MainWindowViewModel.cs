@@ -6,10 +6,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SKCC_LookUp_Tool.Models;
-using SKCC_LookUp_Tool.Services;
+using SKCC_Search_Tool.Models;
+using SKCC_Search_Tool.Services;
 
-namespace SKCC_LookUp_Tool.ViewModels;
+namespace SKCC_Search_Tool.ViewModels;
 
 /// <summary>
 /// Main window ViewModel

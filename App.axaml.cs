@@ -4,10 +4,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using SKCC_LookUp_Tool.ViewModels;
-using SKCC_LookUp_Tool.Views;
+using SKCC_Search_Tool.ViewModels;
+using SKCC_Search_Tool.Views;
 
-namespace SKCC_LookUp_Tool;
+namespace SKCC_Search_Tool;
 
 public partial class App : Application
 {

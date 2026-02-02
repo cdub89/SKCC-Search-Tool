@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SKCC_LookUp_Tool.ViewModels;
+using SKCC_Search_Tool.ViewModels;
 
-namespace SKCC_LookUp_Tool.Views;
+namespace SKCC_Search_Tool.Views;
 
 public partial class AboutWindow : Window
 {

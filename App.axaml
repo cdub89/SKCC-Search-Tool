@@ -1,6 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="SKCC_LookUp_Tool.App"
+             x:Class="SKCC_Search_Tool.App"
              RequestedThemeVariant="Default">
              <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
 
@@ -12,7 +12,7 @@
     <TrayIcon.Icons>
         <TrayIcons>
             <TrayIcon Icon="/Assets/app-icon-256.png" 
-                      ToolTipText="SKCC Look-Up Tool">
+                      ToolTipText="SKCC Search Tool">
                 <TrayIcon.Menu>
                     <NativeMenu>
                         <NativeMenuItem Header="Show Window" Click="TrayIcon_ShowWindow"/>

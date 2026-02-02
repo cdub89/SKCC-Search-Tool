@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using SKCC_LookUp_Tool.Models;
+using SKCC_Search_Tool.Models;
 
-namespace SKCC_LookUp_Tool.Services;
+namespace SKCC_Search_Tool.Services;
 
 /// <summary>
 /// Service for searching SKCC members with progressive filtering.

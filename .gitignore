@@ -100,5 +100,9 @@ Desktop.ini
 .idea/
 *.sln.iml
 
+# Release builds (built locally, distributed via GitHub Releases)
+releases/v*/
+releases/*.zip
+
 # Data files (downloaded at runtime)
 Data/skcclist.txt

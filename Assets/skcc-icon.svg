@@ -29,12 +29,12 @@
     text-anchor="middle"
     filter="url(#dropShadow)">SKCC</text>
   
-  <!-- Search text in smaller black bold italic -->
+  <!-- Search text in smaller black bold italic (70% of SKCC size) -->
   <text 
     x="128" 
-    y="180" 
+    y="200" 
     font-family="Arial, Helvetica, sans-serif" 
-    font-size="32" 
+    font-size="59.5" 
     font-weight="bold" 
     font-style="italic"
     fill="#000000" 

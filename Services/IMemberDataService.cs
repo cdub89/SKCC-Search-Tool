@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using SKCC_LookUp_Tool.Models;
+using SKCC_Search_Tool.Models;
 
-namespace SKCC_LookUp_Tool.Services;
+namespace SKCC_Search_Tool.Services;
 
 /// <summary>
 /// Interface for managing SKCC member data

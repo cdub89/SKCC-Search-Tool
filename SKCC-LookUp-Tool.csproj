@@ -6,9 +6,34 @@
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
-    <RootNamespace>SKCC_LookUp_Tool</RootNamespace>
+    <RootNamespace>SKCC_Search_Tool</RootNamespace>
+    
+    <!-- Version Information -->
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
+    <Product>SKCC Search Tool</Product>
+    <Company>WX7V</Company>
+    <Authors>Chris L. White, WX7V</Authors>
+    <Copyright>Copyright © 2026 Chris L. White, WX7V</Copyright>
+    <Description>A desktop application for searching Straight Key Century Club (SKCC) member information</Description>
+    
     <!-- Application Icon for Windows -->
     <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
+    
+    <!-- Publishing Settings for Standalone Executables -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <!-- Release Configuration: Disable PDB files for cleaner distribution -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
 
   <ItemGroup>

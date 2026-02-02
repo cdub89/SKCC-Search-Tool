@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 
-namespace SKCC_LookUp_Tool.Models;
+namespace SKCC_Search_Tool.Models;
 
 /// <summary>
 /// Represents a member of the Straight Key Century Club (SKCC)

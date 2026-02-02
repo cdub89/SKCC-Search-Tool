@@ -1,6 +1,6 @@
-# SKCC Look-Up Tool
+# SKCC Search Tool
 
-A cross-platform desktop application for looking up Straight Key Century Club (SKCC) member information.
+A cross-platform desktop application for searching Straight Key Century Club (SKCC) member information.
 
 ## About SKCC
 
@@ -17,16 +17,34 @@ The [Straight Key Century Club](https://www.skccgroup.com/) is an organization d
 
 ## Installation
 
-### Prerequisites
+### Download Standalone Executable (Recommended for Users)
 
+**No installation required! Just download, extract, and run.**
+
+1. Go to the [Releases](https://github.com/yourusername/SKCC-Search-Tool/releases) page
+2. Download the ZIP file for your platform:
+   - **Windows**: `SKCC-Search-Tool-v1.1.0-Windows-x64.zip`
+   - **macOS (Intel)**: `SKCC-Search-Tool-v1.1.0-macOS-x64.zip`
+   - **macOS (Apple Silicon)**: `SKCC-Search-Tool-v1.1.0-macOS-ARM64.zip`
+   - **Linux**: `SKCC-Search-Tool-v1.1.0-Linux-x64.zip`
+3. Extract the ZIP file to a folder of your choice
+4. Run the executable:
+   - **Windows**: Double-click `SKCC-Search-Tool.exe`
+   - **macOS**: Right-click `SKCC-Search-Tool` → Open (first time only)
+   - **Linux**: Run `./SKCC-Search-Tool` in terminal
+
+**No .NET runtime required!** Everything is included in the standalone executable.
+
+### Building from Source (For Developers)
+
+#### Prerequisites
 - [.NET 8.0 SDK or later](https://dotnet.microsoft.com/download)
 
-### Building from Source
-
+#### Quick Build
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/SKCC-LookUp-Tool.git
-cd SKCC-LookUp-Tool
+git clone https://github.com/yourusername/SKCC-Search-Tool.git
+cd SKCC-Search-Tool
 
 # Restore dependencies
 dotnet restore
@@ -38,33 +56,36 @@ dotnet build
 dotnet run
 ```
 
-### Required NuGet Packages
-
-The application requires the following packages:
+#### Required NuGet Packages
+The application requires the following packages (automatically restored):
 - `Avalonia` (11.1.3) - Core UI framework
 - `Avalonia.Desktop` (11.1.3) - Desktop platform support
 - `Avalonia.Themes.Fluent` (11.1.3) - Modern Fluent theme
-- `Avalonia.Controls.DataGrid` (11.1.3) - **Required for search results display**
+- `Avalonia.Controls.DataGrid` (11.1.3) - Search results display
 - `CommunityToolkit.Mvvm` (8.2.2) - MVVM helpers
 
-**Note**: The DataGrid package and its styles must be included for the search results to display properly.
+#### Building Release Executables
 
-### Publishing for Distribution
+Use the provided build scripts to create standalone executables for all platforms:
 
-**Windows:**
-```bash
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+**Windows (PowerShell):**
+```powershell
+.\build-release.ps1         # Build all platforms
+.\build-release.ps1 windows # Build Windows only
+.\build-release.ps1 macos   # Build macOS only
+.\build-release.ps1 linux   # Build Linux only
 ```
 
-**macOS:**
+**Linux/macOS (Bash):**
 ```bash
-dotnet publish -c Release -r osx-x64 --self-contained true -p:PublishSingleFile=true
+chmod +x build-release.sh
+./build-release.sh         # Build all platforms
+./build-release.sh windows # Build Windows only
+./build-release.sh macos   # Build macOS only
+./build-release.sh linux   # Build Linux only
 ```
 
-**Linux:**
-```bash
-dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true
-```
+Release files will be created in `./releases/v1.1.0/` with ready-to-distribute ZIP files.
 
 ## Usage
 
@@ -123,7 +144,7 @@ Contributions are welcome! Please feel free to submit a Pull Request. For major 
 ## Support
 
 If you encounter any issues or have suggestions for improvements:
-1. Check the [Issues](https://github.com/yourusername/SKCC-LookUp-Tool/issues) page
+1. Check the [Issues](https://github.com/yourusername/SKCC-Search-Tool/issues) page
 2. Create a new issue with detailed information
 3. Contact: Chris L. White, WX7V
 
