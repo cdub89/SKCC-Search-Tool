@@ -21,7 +21,7 @@ The [Straight Key Century Club](https://www.skccgroup.com/) is an organization d
 
 **No installation required! Just download, extract, and run.**
 
-1. Go to the [Releases](https://github.com/yourusername/SKCC-Search-Tool/releases) page
+1. Go to the [Releases](https://github.com/cdub89/SKCC-Search-Tool/releases) page
 2. Download the ZIP file for your platform:
    - **Windows**: `SKCC-Search-Tool-v1.1.0-Windows-x64.zip`
    - **macOS (Intel)**: `SKCC-Search-Tool-v1.1.0-macOS-x64.zip`
