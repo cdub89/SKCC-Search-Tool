@@ -15,6 +15,23 @@ public class Member
     public string SkccNumber { get; set; } = string.Empty;
 
     /// <summary>
+    /// Numeric portion of SKCC number (for proper numeric sorting in DataGrid)
+    /// Extracts digits from SkccNumber: "30759C" -> 30759
+    /// </summary>
+    public int SkccNumberNumeric
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(SkccNumber))
+                return 0;
+
+            // Extract numeric portion (remove C/T/S suffix)
+            var numericPart = new string(SkccNumber.Where(char.IsDigit).ToArray());
+            return int.TryParse(numericPart, out int result) ? result : 0;
+        }
+    }
+
+    /// <summary>
     /// Current call sign (may include /SK for Silent Key, /EX for expired)
     /// </summary>
     public string CallSign { get; set; } = string.Empty;

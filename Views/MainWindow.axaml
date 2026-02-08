@@ -126,7 +126,10 @@
                     </Style>
                 </DataGrid.Styles>
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="SKCC #" Binding="{Binding SkccNumber}" Width="60"/>
+                    <DataGridTextColumn Header="SKCC #" 
+                                        Binding="{Binding SkccNumber}" 
+                                        SortMemberPath="SkccNumberNumeric"
+                                        Width="60"/>
                     <DataGridTextColumn Header="Call" Binding="{Binding CallSign}" Width="70"/>
                     <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="80"/>
                     <DataGridTextColumn Header="City" Binding="{Binding City}" Width="*" MinWidth="80"/>
