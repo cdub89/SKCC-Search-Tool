@@ -15,9 +15,24 @@ Write-Host ""
 
 $ErrorActionPreference = "Stop"
 
-# Version number
-$version = "1.1.0"
+# Extract version from .csproj file (single source of truth)
 $projectName = "SKCC-Search-Tool"
+$csprojPath = ".\$projectName.csproj"
+
+if (-not (Test-Path $csprojPath)) {
+    Write-Host "✗ Error: Could not find $csprojPath" -ForegroundColor Red
+    exit 1
+}
+
+[xml]$csproj = Get-Content $csprojPath
+$version = $csproj.Project.PropertyGroup.Version | Where-Object { $_ -ne $null } | Select-Object -First 1
+
+if ([string]::IsNullOrWhiteSpace($version)) {
+    Write-Host "✗ Error: Could not extract version from $csprojPath" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "Building version: $version" -ForegroundColor Magenta
 
 # Output directory
 $releaseDir = ".\releases\v$version"

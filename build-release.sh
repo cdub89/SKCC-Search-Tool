@@ -13,9 +13,22 @@ CYAN='\033[0;36m'
 GRAY='\033[0;37m'
 NC='\033[0m' # No Color
 
-# Version number
-VERSION="1.1.0"
+# Extract version from .csproj file (single source of truth)
 PROJECT_NAME="SKCC-Search-Tool"
+CSPROJ_PATH="./${PROJECT_NAME}.csproj"
+
+if [ ! -f "$CSPROJ_PATH" ]; then
+    echo -e "${RED}✗ Error: Could not find ${CSPROJ_PATH}${NC}"
+    exit 1
+fi
+
+# Extract version using grep and sed (works on Linux/macOS)
+VERSION=$(grep -m 1 '<Version>' "$CSPROJ_PATH" | sed 's/.*<Version>\(.*\)<\/Version>.*/\1/' | xargs)
+
+if [ -z "$VERSION" ]; then
+    echo -e "${RED}✗ Error: Could not extract version from ${CSPROJ_PATH}${NC}"
+    exit 1
+fi
 
 # Default platform
 PLATFORM="${1:-all}"
@@ -23,9 +36,9 @@ SKIP_CLEAN="${2:-false}"
 
 echo -e "${CYAN}======================================${NC}"
 echo -e "${CYAN}SKCC Search Tool - Release Builder${NC}"
-echo -e "${CYAN}Version 1.1${NC}"
 echo -e "${CYAN}======================================${NC}"
 echo ""
+echo -e "${CYAN}Building version: ${VERSION}${NC}"
 
 # Output directory
 RELEASE_DIR="./releases/v${VERSION}"
