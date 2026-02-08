@@ -91,15 +91,17 @@ You just won't get updates until you're online again.
 
 DATA STORAGE
 ------------
-Member data is stored in the "Data" folder next to the
-executable. You can safely delete and re-download it
-anytime.
+Member data (skcclist.txt) is automatically stored in
+your user profile folder. You can safely delete and
+re-download it anytime.
 
 FILE LOCATIONS
 --------------
-Windows: Same folder as the .exe file
-macOS  : Same folder as the app
-Linux  : Same folder as the executable
+Windows: C:\Users\{YourName}\AppData\Roaming\SKCC-Search-Tool\Data\
+macOS  : ~/.config/SKCC-Search-Tool/Data/
+Linux  : ~/.config/SKCC-Search-Tool/Data/
+
+The app automatically creates this folder on first run.
 
 DATA SOURCE
 -----------

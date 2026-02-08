@@ -141,7 +141,11 @@ Project is configured for standalone executable distribution (v1.1+):
 - macOS: Single executable for x64 and ARM64 (~80 MB each)
 - Linux: Single executable (~80 MB)
 - No .NET runtime required by end users
-- ZIP files contain executable, Data folder, and USER-GUIDE.txt
+- ZIP files contain executable and USER-GUIDE.txt (renamed to README.txt)
+- Data folder NOT included - app creates it in user profile on first run:
+  - Windows: `%AppData%\SKCC-Search-Tool\Data\`
+  - macOS/Linux: `~/.config/SKCC-Search-Tool/Data/`
+
 
 ## Copyright & License
 MIT License - Copyright (c) Chris L. White, WX7V

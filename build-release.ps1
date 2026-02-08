@@ -85,11 +85,8 @@ function Build-Platform {
                 Write-Host "  Location: $outputPath" -ForegroundColor Gray
             }
             
-            # Copy the Data folder if it exists
-            if (Test-Path ".\Data") {
-                Copy-Item -Path ".\Data" -Destination $outputPath -Recurse -Force
-                Write-Host "  ✓ Data folder copied" -ForegroundColor Gray
-            }
+            # Note: Data folder is NOT copied - app creates it in user profile on first run
+            # This ensures proper cross-platform user data storage
             
             # Copy user guide if it exists
             if (Test-Path ".\USER-GUIDE.txt") {

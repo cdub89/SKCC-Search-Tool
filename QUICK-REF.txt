@@ -28,6 +28,11 @@ USER INSTALLATION
   3. Run executable (Windows: .exe, Mac/Linux: chmod +x first)
   
   No .NET runtime required!
+  
+  Member data stored in user profile:
+    Windows:   %AppData%\SKCC-Search-Tool\Data\
+    macOS:     ~/.config/SKCC-Search-Tool/Data/
+    Linux:     ~/.config/SKCC-Search-Tool/Data/
 
 KEY FEATURES
 ──────────────────────────────────────────────────────────────

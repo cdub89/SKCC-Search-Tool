@@ -92,11 +92,8 @@ build_platform() {
             echo -e "${GRAY}  Location: ${OUTPUT_PATH}${NC}"
         fi
         
-        # Copy the Data folder if it exists
-        if [ -d "./Data" ]; then
-            cp -r "./Data" "$OUTPUT_PATH/"
-            echo -e "${GRAY}  ✓ Data folder copied${NC}"
-        fi
+        # Note: Data folder is NOT copied - app creates it in user profile on first run
+        # This ensures proper cross-platform user data storage
         
         # Copy user guide if it exists
         if [ -f "./USER-GUIDE.txt" ]; then

@@ -53,13 +53,8 @@ function Test-Platform {
         $passed = $false
     }
     
-    # Check if Data folder exists
-    $dataPath = Join-Path $buildPath "Data"
-    if (Test-Path $dataPath) {
-        Write-Host "  ✓ Data folder exists" -ForegroundColor Gray
-    } else {
-        Write-Host "  ⚠ Data folder missing (will be created at runtime)" -ForegroundColor Yellow
-    }
+    # Note: Data folder is not included - app creates it in user profile at runtime
+    # This is expected and correct behavior
     
     # Check if README exists
     $readmePath = Join-Path $buildPath "README.txt"
@@ -109,8 +104,8 @@ if ($allPassed) {
     Write-Host ""
     Write-Host "Next steps:" -ForegroundColor Yellow
     Write-Host "1. Test executables manually on each platform" -ForegroundColor Gray
-    Write-Host "2. Follow GITHUB-RELEASE-GUIDE.md to publish" -ForegroundColor Gray
-    Write-Host "3. Use RELEASE-CHECKLIST.md to track progress" -ForegroundColor Gray
+    Write-Host "2. Create GitHub release and upload ZIP files" -ForegroundColor Gray
+    Write-Host "3. Update release notes in GitHub" -ForegroundColor Gray
 } else {
     Write-Host "✗ Some platforms FAILED!" -ForegroundColor Red
     Write-Host ""

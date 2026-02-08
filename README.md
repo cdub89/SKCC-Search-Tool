@@ -35,6 +35,11 @@ The [Straight Key Century Club](https://www.skccgroup.com/) is an organization d
 
 **No .NET runtime required!** Everything is included in the standalone executable.
 
+**Data Storage:** Member data is automatically stored in your user profile folder, not with the executable. This ensures proper permissions and follows platform conventions:
+- Windows: `C:\Users\{YourName}\AppData\Roaming\SKCC-Search-Tool\Data\`
+- macOS/Linux: `~/.config/SKCC-Search-Tool/Data/`
+
+
 ### Building from Source (For Developers)
 
 #### Prerequisites

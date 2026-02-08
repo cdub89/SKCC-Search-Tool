@@ -34,8 +34,8 @@ public partial class AboutViewModel : ViewModelBase
 
     public string DataSource => "SKCC Member Database (https://skccgroup.com)";
 
-        public string ThirdPartyData =>
-        "Member data is owned and maintained skccgroup.com. By using this application, " +
+    public string ThirdPartyData =>
+        "Member data is owned and maintained by skccgroup.com. By using this application, " +
         "you acknowledge that the data is provided by SKCC for the amateur radio " +
         "community and should be used in accordance with SKCC's terms of use.";
 }
