@@ -1,6 +1,6 @@
 #!/bin/bash
 # SKCC Search Tool - Release Build Script
-# Version 1.1
+# Version 1.2
 # This script builds standalone executables for Windows, macOS, and Linux
 
 set -e

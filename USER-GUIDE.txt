@@ -1,5 +1,5 @@
 ===============================================
-SKCC SEARCH TOOL v1.1.0
+SKCC SEARCH TOOL v1.2.0
 Straight Key Century Club Member Directory
 ===============================================
 
@@ -166,6 +166,7 @@ ACKNOWLEDGMENTS
 
 VERSIONS
 --------
+v1.2.0 - Version 1.2 release
 v1.1.0 - Standalone executables, no installation needed
 v1.0.0 - Initial release
 

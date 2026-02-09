@@ -23,10 +23,10 @@ The [Straight Key Century Club](https://www.skccgroup.com/) is an organization d
 
 1. Go to the [Releases](https://github.com/cdub89/SKCC-Search-Tool/releases) page
 2. Download the ZIP file for your platform:
-   - **Windows**: `SKCC-Search-Tool-v1.1.0-Windows-x64.zip`
-   - **macOS (Intel)**: `SKCC-Search-Tool-v1.1.0-macOS-x64.zip`
-   - **macOS (Apple Silicon)**: `SKCC-Search-Tool-v1.1.0-macOS-ARM64.zip`
-   - **Linux**: `SKCC-Search-Tool-v1.1.0-Linux-x64.zip`
+   - **Windows**: `SKCC-Search-Tool-v1.2.0-Windows-x64.zip`
+   - **macOS (Intel)**: `SKCC-Search-Tool-v1.2.0-macOS-x64.zip`
+   - **macOS (Apple Silicon)**: `SKCC-Search-Tool-v1.2.0-macOS-ARM64.zip`
+   - **Linux**: `SKCC-Search-Tool-v1.2.0-Linux-x64.zip`
 3. Extract the ZIP file to a folder of your choice
 4. Run the executable:
    - **Windows**: Double-click `SKCC-Search-Tool.exe`
@@ -90,7 +90,7 @@ chmod +x build-release.sh
 ./build-release.sh linux   # Build Linux only
 ```
 
-Release files will be created in `./releases/v1.1.0/` with ready-to-distribute ZIP files.
+Release files will be created in `./releases/v1.2.0/` with ready-to-distribute ZIP files.
 
 ## Usage
 

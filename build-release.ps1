@@ -1,5 +1,5 @@
 # SKCC Search Tool - Release Build Script
-# Version 1.1
+# Version 1.2
 # This script builds standalone executables for Windows, macOS, and Linux
 
 param(
@@ -9,7 +9,7 @@ param(
 
 Write-Host "======================================" -ForegroundColor Cyan
 Write-Host "SKCC Search Tool - Release Builder" -ForegroundColor Cyan
-Write-Host "Version 1.1" -ForegroundColor Cyan
+Write-Host "Version 1.2" -ForegroundColor Cyan
 Write-Host "======================================" -ForegroundColor Cyan
 Write-Host ""
 
