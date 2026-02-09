@@ -159,7 +159,7 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 Copyright (c) 2026 Chris L. White, WX7V
 
-Code written by Claude (Sonnet 4.5) AI assistant.
+Code written with assistance from Claude (Sonnet 4.5).
 
 ## Acknowledgments
 
