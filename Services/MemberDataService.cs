@@ -26,8 +26,21 @@ public class MemberDataService : IMemberDataService
 
     public MemberDataService()
     {
-        // Determine data directory path
-        var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        // Determine data directory path based on OS
+        string appDataPath;
+        
+        if (OperatingSystem.IsWindows())
+        {
+            // Windows: %AppData%\SKCC-Search-Tool\Data\
+            appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        }
+        else
+        {
+            // Linux/macOS: ~/.config/SKCC-Search-Tool/Data/
+            var homeDir = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            appDataPath = Path.Combine(homeDir, ".config");
+        }
+        
         _dataDirectory = Path.Combine(appDataPath, "SKCC-Search-Tool", "Data");
         _dataFilePath = Path.Combine(_dataDirectory, DataFileName);
 
