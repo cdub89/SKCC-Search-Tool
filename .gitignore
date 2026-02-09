@@ -105,4 +105,5 @@ releases/v*/
 releases/*.zip
 
 # Data files (downloaded at runtime)
-Data/skcclist.txt
+Data/*
+!Data/.gitkeep
