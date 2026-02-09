@@ -104,6 +104,3 @@ Desktop.ini
 releases/v*/
 releases/*.zip
 
-# Data files (downloaded at runtime)
-Data/*
-!Data/.gitkeep
