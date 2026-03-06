@@ -1,6 +1,6 @@
 # SKCC Go Search (Standalone)
 
-Standalone Go version of the SKCC Search Tool. It runs an embedded HTTP server and opens the search UI in your browser.
+Standalone Go version of the SKCC Search Tool. It runs an embedded HTTP server and opens the search UI in your default browser.
 
 ## What it does
 

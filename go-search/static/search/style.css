@@ -83,12 +83,14 @@ body {
 }
 
 .table-wrap {
-  overflow-x: auto;
+  overflow: auto;
   margin-bottom: 16px;
+  max-height: 470px;
 }
 
 .results-table {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   border-collapse: collapse;
   font-size: 13px;
 }
@@ -98,6 +100,7 @@ body {
   padding: 8px 12px;
   text-align: left;
   border-bottom: 1px solid #eee;
+  white-space: nowrap;
 }
 
 .results-table th {

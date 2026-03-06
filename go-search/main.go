@@ -277,16 +277,21 @@ func listenOnRandomPort() (net.Listener, error) {
 }
 
 func openBrowser(url string) {
-	var cmd *exec.Cmd
 	switch runtime.GOOS {
 	case "windows":
-		cmd = exec.Command("cmd", "/c", "start", url)
+		if err := exec.Command("cmd", "/c", "start", "", url).Start(); err != nil {
+			log.Printf("Could not open browser: %v", err)
+		}
+		return
 	case "darwin":
-		cmd = exec.Command("open", url)
+		if err := exec.Command("open", url).Start(); err != nil {
+			log.Printf("Could not open browser: %v", err)
+		}
+		return
 	default:
-		cmd = exec.Command("xdg-open", url)
-	}
-	if err := cmd.Start(); err != nil {
-		log.Printf("Could not open browser: %v", err)
+		if err := exec.Command("xdg-open", url).Start(); err != nil {
+			log.Printf("Could not open browser: %v", err)
+		}
+		return
 	}
 }
