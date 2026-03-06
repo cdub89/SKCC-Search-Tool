@@ -1,0 +1,6 @@
+# Optional local test data file; do not commit
+membership.gob
+
+# Build output
+go-search
+go-search.exe

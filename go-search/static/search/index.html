@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKCC Search Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>SKCC Search Tool</h1>
+      <p class="subtitle">Straight Key Century Club Member Directory</p>
+    </header>
+
+    <div class="main">
+      <div class="search-row">
+        <input type="text" id="search-input" placeholder="Search: call, name, SKCC #, city, state (e.g. WA Seattle)" autocomplete="off">
+        <button type="button" id="clear-btn">Clear</button>
+      </div>
+      <p class="status" id="status">Type to search members.</p>
+
+      <div class="table-wrap">
+        <table class="results-table" id="results-table">
+          <thead>
+            <tr>
+              <th>SKCC #</th>
+              <th>Call</th>
+              <th>Name</th>
+              <th>City</th>
+              <th>State</th>
+              <th>Previous</th>
+              <th>Since</th>
+            </tr>
+          </thead>
+          <tbody id="results-body">
+          </tbody>
+        </table>
+      </div>
+
+      <section class="detail-panel" id="detail-panel" hidden>
+        <h2>Selected Member</h2>
+        <dl id="detail-fields"></dl>
+        <p><a id="qrz-link" href="#" target="_blank" rel="noopener">View on QRZ.com</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
